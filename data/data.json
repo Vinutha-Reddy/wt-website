@@ -311,6 +311,54 @@
       "overall": "Okay Day",
       "note": null,
       "timestamp": "2025-10-22T07:31:37.812Z"
+    },
+    {
+      "id": "1781949277151",
+      "userId": null,
+      "mood": "Calm",
+      "energy": "Exhausted",
+      "stress": "High Stress",
+      "productivity": "Unproductive",
+      "sleep": "No Sleep",
+      "social": "Lonely",
+      "health": "Poor",
+      "motivation": "Unmotivated",
+      "focus": "Unfocused",
+      "overall": "Bad Day",
+      "note": null,
+      "timestamp": "2026-06-20T09:54:37.151Z"
+    },
+    {
+      "id": "1781949498637",
+      "userId": null,
+      "mood": "Calm",
+      "energy": "Medium Energy",
+      "stress": "High Stress",
+      "productivity": "Unproductive",
+      "sleep": "Good Sleep",
+      "social": "Lonely",
+      "health": "Poor",
+      "motivation": "Motivated",
+      "focus": "Unfocused",
+      "overall": "Good Day",
+      "note": null,
+      "timestamp": "2026-06-20T09:58:18.637Z"
+    },
+    {
+      "id": "1781951087817",
+      "userId": null,
+      "mood": "Sad",
+      "energy": "Low Energy",
+      "stress": "Moderate Stress",
+      "productivity": "Average",
+      "sleep": "Good Sleep",
+      "social": "Somewhat Social",
+      "health": "Excellent",
+      "motivation": "Neutral",
+      "focus": "Focused",
+      "overall": "Good Day",
+      "note": null,
+      "timestamp": "2026-06-20T10:24:47.817Z"
     }
   ]
 }

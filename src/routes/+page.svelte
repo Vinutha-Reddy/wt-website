@@ -224,41 +224,43 @@
   }
 
   function composeInsights(userResponses) {
-    const lines = [];
-    const moodInsight = getMoodInsight(userResponses.mood);
-    if (moodInsight) {
-      lines.push(moodInsight);
+    // Produce a concise (~10-12 words) single-line summary based on key signals.
+    const e = userResponses.energy;
+    const s = userResponses.stress;
+    const p = userResponses.productivity;
+    const sl = userResponses.sleep;
+    const h = userResponses.health;
+    const m = userResponses.motivation;
+    const f = userResponses.focus;
+    const soc = userResponses.social;
+
+    // High-priority recovery signals
+    if (e === 'Exhausted' || sl === 'No Sleep' || h === 'Poor') {
+      return 'You need rest and recovery first — prioritize rest and gentle supports.';
     }
 
-    const orderedKeys = [
-      'energy',
-      'stress',
-      'productivity',
-      'sleep',
-      'social',
-      'health',
-      'motivation',
-      'focus',
-      'overall'
-    ];
-
-    orderedKeys.forEach((key) => {
-      const selected = userResponses[key];
-      const advice = adviceBank[key]?.[selected];
-      if (advice) {
-        lines.push(advice);
-      }
-    });
-
-    if (userResponses.note) {
-      lines.push(`You noted: "${userResponses.note}" - honor that reflection today.`);
+    // High stress
+    if (s === 'High Stress' || s === 'Moderate Stress') {
+      return 'Stress is high — pause, breathe deeply, and seek support if needed.';
     }
 
-    if (!lines.length) {
-      lines.push('Every feeling is valid and part of the human experience.');
+    // Low motivation / focus / productivity
+    if (m === 'Unmotivated' || f === 'Unfocused' || p === 'Unproductive') {
+      return 'Start with one tiny, doable step to regain momentum and clarity.';
     }
 
-    return lines;
+    // Social/alone concerns
+    if (soc === 'Lonely') {
+      return 'Reach out to someone trusted or a supportive community for connection.';
+    }
+
+    // Positive/energized state
+    if ((e === 'High Energy' || f === 'Very Focused' || m === 'Highly Motivated') && p === 'Very Productive') {
+      return 'You’re energized and focused — tackle your top priority with intention.';
+    }
+
+    // Fallback concise summary combining overall tone
+    return 'Notice how you feel, choose one small priority, and take a break.';
   }
 
   function getNotificationIcon(type) {
@@ -290,7 +292,7 @@
 
   <div class="header">
     <h1>WT Website</h1>
-    <p class="lead">Answer 10 quick questions and discover how many people feel exactly like you today.</p>
+    <p>Answer 10 quick questions and discover how many people feel exactly like you today. </p>
   </div>
 
   {#if !showResults}
@@ -363,10 +365,8 @@
         <div class="circle-label">feel like you</div>
         <div class="similarity-text">{messageInfo?.message}</div>
         <div class="similarity-message">
-          {#if messageInfo?.insights?.length}
-            {#each messageInfo.insights as insight}
-              <p>{insight}</p>
-            {/each}
+          {#if messageInfo?.insights}
+            <p>{messageInfo.insights}</p>
           {/if}
         </div>
       </div>
